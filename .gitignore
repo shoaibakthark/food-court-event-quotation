@@ -1,0 +1,21 @@
+node_modules
+dist
+dist-ssr
+.env
+.env.local
+.env.*.local
+.dev.vars
+.cloudflare/
+*.log
+
+# Android TWA build & signing keys
+android-twa/*.keystore
+android-twa/keystore-credentials.txt
+android-twa/local.properties
+android-twa/*.apk
+android-twa/*.apk.idsig
+android-twa/*.aab
+android-twa/.gradle/
+android-twa/build/
+android-twa/app/build/
+

@@ -1,0 +1,52 @@
+{
+    "fallbackType":  "customtabs",
+    "display":  "standalone",
+    "enableNotifications":  false,
+    "fullScopeUrl":  "https://food-court-quotation.foodcourt-events.workers.dev/",
+    "appVersionName":  "1.0.0",
+    "startUrl":  "/",
+    "retainedBundles":  [
+
+                        ],
+    "isMetaQuest":  false,
+    "alphaDependencies":  {
+                              "enabled":  false
+                          },
+    "signingKey":  {
+                       "path":  "e:\\voice-ai -event- qutation\\android-twa\\foodcourt.keystore",
+                       "alias":  "foodcourt"
+                   },
+    "name":  "Food Court Event Quotation",
+    "appVersionCode":  1,
+    "isChromeOSOnly":  false,
+    "appVersion":  "1",
+    "features":  {
+
+                 },
+    "navigationColor":  "#3D0D0D",
+    "navigationColorDark":  "#3D0D0D",
+    "navigationDividerColorDark":  "#3D0D0D",
+    "launcherName":  "Food Court",
+    "iconUrl":  "https://food-court-quotation.foodcourt-events.workers.dev/icon-512.png",
+    "generatorApp":  "bubblewrap-cli",
+    "orientation":  "portrait-primary",
+    "enableSiteSettingsShortcut":  true,
+    "backgroundColor":  "#FAF6EE",
+    "additionalTrustedOrigins":  [
+
+                                 ],
+    "packageId":  "dev.workers.foodcourt_events.quotation",
+    "fingerprints":  [
+
+                     ],
+    "shortcuts":  [
+
+                  ],
+    "splashScreenFadeOutDuration":  300,
+    "host":  "food-court-quotation.foodcourt-events.workers.dev",
+    "maskableIconUrl":  "https://food-court-quotation.foodcourt-events.workers.dev/icon-maskable-512.png",
+    "webManifestUrl":  "https://food-court-quotation.foodcourt-events.workers.dev/manifest.webmanifest",
+    "navigationDividerColor":  "#3D0D0D",
+    "minSdkVersion":  21,
+    "themeColor":  "#3D0D0D"
+}

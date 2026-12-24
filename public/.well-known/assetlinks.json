@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "dev.workers.foodcourt_events.quotation",
+      "sha256_cert_fingerprints": [
+        "36:7A:8A:72:DE:23:AC:50:2D:0C:E4:15:A2:31:B3:12:71:C1:70:3D:78:CD:D1:B5:5D:5A:EC:EB:61:3D:F5:E2"
+      ]
+    }
+  }
+]

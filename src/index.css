@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-serif-title: "Playfair Display", "Cormorant Garamond", "Cinzel", Georgia, serif;
+  --font-script: "Great Vibes", cursive;
+  --font-sans: "Inter", "Noto Sans Malayalam", system-ui, -apple-system, sans-serif;
+  --font-ml: "Noto Sans Malayalam", "Inter", system-ui, sans-serif;
+
+  --color-maroon: #3d0d0d;
+  --color-maroon-deep: #2e0808;
+  --color-maroon-soft: #5a1b1b;
+  --color-gold: #b38a56;
+  --color-gold-light: #d3b482;
+  --color-gold-border: #b8955c;
+  --color-cream: #faf6ee;
+  --color-cream-card: #fcf9f4;
+  --color-ink: #2b1b17;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    font-family: var(--font-sans);
+  }
+}
+
+.quotation-paper {
+  background:
+    radial-gradient(circle at 20% 10%, rgba(255, 253, 247, 0.9), transparent 55%),
+    radial-gradient(circle at 80% 90%, rgba(240, 229, 208, 0.45), transparent 55%),
+    linear-gradient(180deg, #fbf7ef 0%, #f8f3e8 100%);
+}
+
+.quotation-maroon-bar {
+  background: linear-gradient(180deg, #4a1214 0%, #3d0d0d 55%, #32090a 100%);
+}
+
+.wa-chat-bg {
+  background-color: #efeae2;
+  background-image:
+    radial-gradient(rgba(120, 96, 68, 0.08) 1px, transparent 1px),
+    radial-gradient(rgba(61, 13, 13, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px, 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+.wa-bubble-out {
+  background-color: #d9fdd3;
+  box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13);
+}
+
+.wa-bubble-in {
+  background-color: #ffffff;
+  box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13);
+}
+
+.font-ml-text {
+  font-family: "Noto Sans Malayalam", "Inter", system-ui, sans-serif;
+}
+
+.font-quotation-serif {
+  font-family: "Playfair Display", "Cinzel", "Noto Sans Malayalam", Georgia, serif;
+}
+
+.font-quotation-cinzel {
+  font-family: "Cinzel", "Playfair Display", "Noto Sans Malayalam", Georgia, serif;
+}
+
+.font-quotation-script {
+  font-family: "Great Vibes", cursive;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+.mic-pulse-ring {
+  animation: pulseRing 1.6s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+@keyframes waveBar {
+  0%, 100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.wave-bar {
+  transform-origin: bottom;
+  animation: waveBar 0.95s ease-in-out infinite;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(179, 138, 86, 0.38);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(179, 138, 86, 0.62);
+}
+
+/* Native print rules — prints ONLY the Food Court quotation sheet on A4 */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 4mm;
+  }
+
+  html,
+  body,
+  .print-root {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-container {
+    display: block !important;
+    position: static !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    overflow: visible !important;
+  }
+
+  .quotation-scale-wrapper {
+    transform: none !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+  }
+
+  .quotation-sheet-root {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    margin: 0 auto !important;
+  }
+
+  /* When printing a payment receipt, hide the quotation sheet and show only the receipt */
+  body.print-receipt-mode .print-only-container {
+    display: none !important;
+  }
+
+  body.print-receipt-mode .payment-tracker-dialog {
+    position: static !important;
+    background: transparent !important;
+    padding: 0 !important;
+    backdrop-filter: none !important;
+  }
+
+  body.print-receipt-mode .payment-tracker-dialog > div {
+    max-height: none !important;
+    max-width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+  }
+
+  body.print-receipt-mode .print-receipt-container {
+    background: transparent !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  body.print-receipt-mode .print-receipt-container > div {
+    width: auto !important;
+    height: auto !important;
+  }
+
+  body.print-receipt-mode .receipt-scale-wrapper {
+    transform: none !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+  }
+
+  body.print-receipt-mode .receipt-sheet-root {
+    width: 100% !important;
+    min-height: auto !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    margin: 0 auto !important;
+  }
+}
