@@ -92,13 +92,13 @@ async function handleApiParse(request, env) {
     return jsonResponse({ error: 'Cross-site request blocked.' }, 403);
   }
 
-  // Require an authenticated Owner or Admin session before spending server GEMINI_API_KEY quota
+  // Require an authenticated Owner session before spending server GEMINI_API_KEY quota
   const session = await getAuthenticatedSession(request, env);
   if (!session?.user) {
     return jsonResponse({ error: 'Please sign in to use voice AI parsing.' }, 401);
   }
-  if (session.user.role === 'staff' || session.user.role === 'manager') {
-    return jsonResponse({ error: 'Only Owner and Admin can access quotation AI.' }, 403);
+  if (session.user.role !== 'owner') {
+    return jsonResponse({ error: 'Only Owner can access quotation AI.' }, 403);
   }
 
   const apiKey = env.GEMINI_API_KEY || '';

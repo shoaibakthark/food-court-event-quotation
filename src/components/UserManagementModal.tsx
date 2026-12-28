@@ -41,6 +41,8 @@ import {
 
 interface UserManagementModalProps {
   open: boolean;
+  variant?: 'modal' | 'page';
+  defaultAddOpen?: boolean;
   initialTab?: 'team' | 'account';
   currentUser: AuthUser;
   onCurrentUserUpdated: (user: AuthUser) => void;
@@ -79,6 +81,8 @@ function getInitials(name: string): string {
 
 export function UserManagementModal({
   open,
+  variant = 'modal',
+  defaultAddOpen = false,
   initialTab = 'account',
   currentUser,
   onCurrentUserUpdated,
@@ -87,6 +91,7 @@ export function UserManagementModal({
   onToast,
   onClose,
 }: UserManagementModalProps) {
+  const isPage = variant === 'page';
   const perms = getRolePermissions(currentUser.role);
   const assignableRoles = useMemo(
     () => getAssignableRoles(currentUser.role),
@@ -170,25 +175,45 @@ export function UserManagementModal({
 
   useEffect(() => {
     if (!open) return;
+    if (defaultAddOpen) {
+      setShowAddForm(true);
+    }
+  }, [open, defaultAddOpen]);
+
+  useEffect(() => {
+    if (!open || isPage) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [open, onClose]);
+  }, [open, isPage, onClose]);
+
+  const visibleRoleTypes = useMemo(
+    () => (currentUser.role === 'owner' ? ALL_ROLES : assignableRoles),
+    [currentUser.role, assignableRoles]
+  );
+
+  const scopedUsers = useMemo(
+    () =>
+      currentUser.role === 'owner'
+        ? users
+        : users.filter((u) => canManageTargetRole(currentUser.role, u.role)),
+    [users, currentUser.role]
+  );
 
   const roleCounts = useMemo(() => {
     const counts: Record<UserRole, number> = { owner: 0, admin: 0, manager: 0, staff: 0 };
-    for (const u of users) {
+    for (const u of scopedUsers) {
       if (u.active) counts[u.role] += 1;
     }
     return counts;
-  }, [users]);
+  }, [scopedUsers]);
 
   const visibleUsers = useMemo(() => {
-    if (roleFilter === 'all') return users;
-    return users.filter((u) => u.role === roleFilter);
-  }, [users, roleFilter]);
+    if (roleFilter === 'all') return scopedUsers;
+    return scopedUsers.filter((u) => u.role === roleFilter);
+  }, [scopedUsers, roleFilter]);
 
   if (!open) return null;
 
@@ -356,15 +381,16 @@ export function UserManagementModal({
   const myMeta = ROLE_META[currentUser.role];
   const MyIcon = ROLE_ICON[currentUser.role];
 
-  return (
+  const inner = (
     <div
-      role="dialog"
-      aria-modal="true"
-      aria-label="Account and Team Management"
-      className="no-print fixed inset-0 z-50 flex items-center justify-center bg-[#200909]/60 p-2.5 backdrop-blur-[2px] sm:p-4"
+      className={
+        isPage
+          ? 'flex h-full min-h-0 flex-1 flex-col overflow-hidden bg-[#F7F1E6]'
+          : 'flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#B38A56] bg-[#FCF9F4] shadow-2xl'
+      }
     >
-      <div className="flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#B38A56] bg-[#FCF9F4] shadow-2xl">
-        {/* Header */}
+      {/* Header */}
+      {!isPage && (
         <div className="flex items-center justify-between gap-3 bg-[#3D0D0D] px-4 py-3 text-[#FCF7EE] sm:px-5">
           <div className="flex min-w-0 items-center gap-2.5">
             <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#DFC08A]/40 bg-white/10 text-[#DFC08A]">
@@ -393,8 +419,10 @@ export function UserManagementModal({
             <X className="h-5 w-5" />
           </button>
         </div>
+      )}
 
-        {/* Tabs */}
+      {/* Tabs */}
+      {!isPage && (
         <div className="flex items-center justify-between gap-2 border-b border-[#DFCDAE] bg-[#F2EADE] px-3 py-1.5 sm:px-5">
           <div className="flex items-center gap-1.5">
             {perms.canManageUsers && (
@@ -445,12 +473,17 @@ export function UserManagementModal({
             <span>Sign Out</span>
           </button>
         </div>
+      )}
 
         {/* Body */}
         {activeTab === 'team' && perms.canManageUsers ? (
           <div className="flex-1 space-y-4 overflow-y-auto p-3.5 sm:p-5">
             {/* Role Filter KPI Pills */}
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+            <div
+              className={`grid gap-2 ${
+                visibleRoleTypes.length === 4 ? 'grid-cols-2 sm:grid-cols-5' : 'grid-cols-3'
+              }`}
+            >
               <button
                 type="button"
                 onClick={() => setRoleFilter('all')}
@@ -464,10 +497,10 @@ export function UserManagementModal({
                   All Active
                 </div>
                 <div className="mt-0.5 text-lg font-extrabold tabular-nums">
-                  {users.filter((u) => u.active).length}
+                  {scopedUsers.filter((u) => u.active).length}
                 </div>
               </button>
-              {ALL_ROLES.map((r) => {
+              {visibleRoleTypes.map((r) => {
                 const meta = ROLE_META[r];
                 const selected = roleFilter === r;
                 return (
@@ -1046,7 +1079,21 @@ export function UserManagementModal({
             </form>
           </div>
         )}
-      </div>
+    </div>
+  );
+
+  if (isPage) {
+    return inner;
+  }
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Account and Team Management"
+      className="no-print fixed inset-0 z-50 flex items-center justify-center bg-[#200909]/60 p-2.5 backdrop-blur-[2px] sm:p-4"
+    >
+      {inner}
     </div>
   );
 }

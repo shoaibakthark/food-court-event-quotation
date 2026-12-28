@@ -166,7 +166,7 @@ export const ROLE_META: Record<UserRole, RoleMeta> = {
     id: 'admin',
     label: 'Admin',
     shortLabel: 'Admin',
-    description: 'Manage Manager & Staff accounts, settings, payments & deletions',
+    description: 'Staff pending dashboard, events, work logs & manage Manager/Staff accounts',
     badgeBg: '#F4EAE0',
     badgeText: '#6E261B',
     badgeBorder: '#D4A893',

@@ -82,6 +82,7 @@ import { LoginScreen } from './components/LoginScreen';
 import { UserManagementModal } from './components/UserManagementModal';
 import { StaffPortalView } from './components/StaffPortalView';
 import { ManagerPortalView } from './components/ManagerPortalView';
+import { AdminPortalView } from './components/AdminPortalView';
 import { WorkLogManagerModal } from './components/WorkLogManagerModal';
 import { EventsPageView } from './components/EventsPageView';
 
@@ -892,10 +893,19 @@ export function App() {
   }
 
   // Staff accounts ONLY see their own Work Log, Total Wages, and Change Password / PIN
-  // Manager accounts ONLY see the Staff List, Add/Edit Staff Work Logs, and Change Password / PIN
+  // Manager accounts ONLY see Events, Staff Work Logs, Staff Directory, Menu Cards, and PIN
+  // Admin accounts ONLY see Staff Pending & Details Dashboard, Events, Work Logs, Staff/Team Management, and PIN
   if (!perms.canAccessQuotations) {
     const portal =
-      authUser.role === 'manager' ? (
+      authUser.role === 'admin' ? (
+        <AdminPortalView
+          user={authUser}
+          onCurrentUserUpdated={(updated) => setAuthUser(updated)}
+          onLogout={() => void handleLogout()}
+          onSessionExpired={handleSessionExpired}
+          onToast={showToast}
+        />
+      ) : authUser.role === 'manager' ? (
         <ManagerPortalView
           user={authUser}
           onLogout={() => void handleLogout()}

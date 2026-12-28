@@ -619,11 +619,14 @@ export async function handleUsersRoutes(request, env, pathname) {
 
     const method = request.method.toUpperCase();
 
-    // GET /api/users
+    // GET /api/users (Admin only sees Manager & Staff; Owner sees all 4 roles)
     if (pathname === '/api/users' && method === 'GET') {
+      const whereClause =
+        actor.role === 'admin' ? "WHERE role IN ('manager', 'staff')" : '';
       const { results } = await env.DB.prepare(
         `SELECT id, name, phone, role, active, last_login_at, created_at, updated_at
            FROM users
+           ${whereClause}
           ORDER BY
             CASE role
               WHEN 'owner' THEN 1
